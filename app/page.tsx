@@ -10,19 +10,19 @@ export default function HomePage() {
       <div className="flex-1">
         <div className="container mx-auto px-4 py-16">
           <div className="text-center mb-16">
-            <div className="flex justify-center mb-6">
-              <div className="relative w-32 h-32 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center backdrop-blur-sm border border-primary/20 shadow-2xl shadow-primary/20">
+            <div className="flex justify-center mb-8">
+              <div className="relative w-64 h-64 rounded-full bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center backdrop-blur-sm border-2 border-primary/30 shadow-2xl shadow-primary/30 hover:scale-105 transition-transform duration-500">
                 <Image
                   src="/logo.png"
                   alt="mani-Dex Logo"
-                  width={80}
-                  height={80}
+                  width={200}
+                  height={200}
                   className="drop-shadow-2xl"
                   priority
                 />
               </div>
             </div>
-            <h1 className="text-6xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent mb-6 text-balance animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            <h1 className="text-7xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent mb-6 text-balance animate-in fade-in slide-in-from-bottom-4 duration-1000 font-[family-name:var(--font-playfair)]">
               mani-Dex
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto text-pretty leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-150">

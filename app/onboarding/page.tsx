@@ -63,17 +63,21 @@ export default function OnboardingPage() {
   const progress = (currentStep / ONBOARDING_STEPS.length) * 100
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center p-4">
-      <Card className="w-full max-w-2xl border-0 shadow-xl bg-white/90 backdrop-blur-sm">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <Card className="w-full max-w-2xl border border-border/50 bg-card/50 backdrop-blur-sm shadow-2xl">
         <CardHeader className="text-center">
           <div className="mb-4">
             <Progress value={progress} className="w-full" />
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-muted-foreground mt-2">
               Step {currentStep} of {ONBOARDING_STEPS.length}
             </p>
           </div>
-          <CardTitle className="text-2xl font-bold text-gray-900">{ONBOARDING_STEPS[currentStep - 1].title}</CardTitle>
-          <CardDescription className="text-gray-600">{ONBOARDING_STEPS[currentStep - 1].description}</CardDescription>
+          <CardTitle className="text-3xl font-bold text-foreground font-[family-name:var(--font-playfair)]">
+            {ONBOARDING_STEPS[currentStep - 1].title}
+          </CardTitle>
+          <CardDescription className="text-muted-foreground">
+            {ONBOARDING_STEPS[currentStep - 1].description}
+          </CardDescription>
         </CardHeader>
         <CardContent>
           {currentStep === 1 && (
@@ -85,6 +89,7 @@ export default function OnboardingPage() {
                   value={profileData.displayName}
                   onChange={(e) => setProfileData((prev) => ({ ...prev, displayName: e.target.value }))}
                   placeholder="How would you like others to see you?"
+                  className="bg-input border-border/50 focus:border-primary/50"
                 />
               </div>
               <div className="space-y-2">
@@ -95,6 +100,7 @@ export default function OnboardingPage() {
                   onChange={(e) => setProfileData((prev) => ({ ...prev, bio: e.target.value }))}
                   placeholder="Tell us a bit about yourself..."
                   rows={3}
+                  className="bg-input border-border/50 focus:border-primary/50"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -105,6 +111,7 @@ export default function OnboardingPage() {
                     value={profileData.location}
                     onChange={(e) => setProfileData((prev) => ({ ...prev, location: e.target.value }))}
                     placeholder="City, Country"
+                    className="bg-input border-border/50 focus:border-primary/50"
                   />
                 </div>
                 <div className="space-y-2">
@@ -113,7 +120,7 @@ export default function OnboardingPage() {
                     value={profileData.timezone}
                     onValueChange={(value) => setProfileData((prev) => ({ ...prev, timezone: value }))}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="bg-input border-border/50">
                       <SelectValue placeholder="Select timezone" />
                     </SelectTrigger>
                     <SelectContent>
@@ -140,6 +147,7 @@ export default function OnboardingPage() {
                   onChange={(e) => setProfileData((prev) => ({ ...prev, primaryGoals: e.target.value }))}
                   placeholder="What do you hope to manifest or achieve?"
                   rows={4}
+                  className="bg-input border-border/50 focus:border-primary/50"
                 />
               </div>
               <div className="space-y-2">
@@ -148,7 +156,7 @@ export default function OnboardingPage() {
                   value={profileData.preferredPracticeTime}
                   onValueChange={(value) => setProfileData((prev) => ({ ...prev, preferredPracticeTime: value }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="bg-input border-border/50">
                     <SelectValue placeholder="Select your preferred time" />
                   </SelectTrigger>
                   <SelectContent>
@@ -173,7 +181,7 @@ export default function OnboardingPage() {
                   value={profileData.mindfulnessExperience}
                   onValueChange={(value) => setProfileData((prev) => ({ ...prev, mindfulnessExperience: value }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger className="bg-input border-border/50">
                     <SelectValue placeholder="Select your experience level" />
                   </SelectTrigger>
                   <SelectContent>
@@ -185,9 +193,9 @@ export default function OnboardingPage() {
                   </SelectContent>
                 </Select>
               </div>
-              <div className="bg-indigo-50 p-4 rounded-lg">
-                <h3 className="font-semibold text-indigo-900 mb-2">What to expect next:</h3>
-                <ul className="text-sm text-indigo-700 space-y-1">
+              <div className="bg-primary/10 border border-primary/20 p-4 rounded-lg">
+                <h3 className="font-semibold text-foreground mb-2">What to expect next:</h3>
+                <ul className="text-sm text-muted-foreground space-y-1">
                   <li>• A brief introduction to mindfulness practices</li>
                   <li>• Setting your first intention</li>
                   <li>• Connecting with others who share your goals</li>
@@ -199,13 +207,13 @@ export default function OnboardingPage() {
 
           {currentStep === 4 && (
             <div className="text-center space-y-4">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto">
-                <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto">
+                <svg className="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h3 className="text-xl font-semibold text-gray-900">Welcome to mani-Dex!</h3>
-              <p className="text-gray-600">
+              <h3 className="text-xl font-semibold text-foreground">Welcome to mani-Dex!</h3>
+              <p className="text-muted-foreground">
                 Your profile is complete. You're ready to begin your mindfulness journey and start manifesting your
                 intentions with our community.
               </p>
@@ -213,10 +221,15 @@ export default function OnboardingPage() {
           )}
 
           <div className="flex justify-between mt-8">
-            <Button variant="outline" onClick={handleBack} disabled={currentStep === 1}>
+            <Button
+              variant="outline"
+              onClick={handleBack}
+              disabled={currentStep === 1}
+              className="border-border/50 bg-transparent"
+            >
               Back
             </Button>
-            <Button onClick={handleNext} className="bg-indigo-600 hover:bg-indigo-700">
+            <Button onClick={handleNext} className="bg-primary hover:bg-primary/90 shadow-lg shadow-primary/30">
               {currentStep === ONBOARDING_STEPS.length ? "Get Started" : "Next"}
             </Button>
           </div>
