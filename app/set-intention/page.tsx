@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge"
 import { useRouter } from "next/navigation"
 import { BackButton } from "@/components/back-button"
 import { Footer } from "@/components/footer"
+import { useUser } from "@/lib/user-context"
 
 const INTENTION_CATEGORIES = [
   { id: "health", name: "Health & Wellness", color: "bg-green-100 text-green-800" },
@@ -73,11 +74,23 @@ export default function SetIntentionPage() {
   })
   const [showExamples, setShowExamples] = useState(false)
   const router = useRouter()
+  const { user, setUser } = useUser()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // TODO: Save intention to database and find matches
-    console.log("Intention created:", intentionData)
+    console.log("[v0] Saving intention:", intentionData)
+
+    if (user) {
+      setUser({
+        ...user,
+        currentIntention: {
+          ...intentionData,
+          createdAt: new Date().toISOString(),
+        },
+        activeIntentions: (user.activeIntentions || 0) + 1,
+      })
+    }
+
     router.push("/intention-matches")
   }
 
@@ -98,7 +111,7 @@ export default function SetIntentionPage() {
             <p className="text-muted-foreground">What do you want to manifest in your life?</p>
           </div>
 
-          <Card className="border border-border/50 bg-card/50 backdrop-blur-sm shadow-xl shadow-primary/10">
+          <Card className="border border-border/50 bg-card/50 backdrop-blur-sm shadow-xl shadow-primary/10 will-change-transform">
             <CardHeader>
               <CardTitle>Create Your Intention</CardTitle>
               <CardDescription>
@@ -166,32 +179,28 @@ export default function SetIntentionPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => setShowExamples(!showExamples)}
-                        className="hover:bg-primary/10"
+                        className="hover:bg-primary/10 transition-colors duration-200"
                       >
                         {showExamples ? "Hide" : "Show"} Examples
                       </Button>
                     </div>
 
-                    <div
-                      className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                        showExamples ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-                      }`}
-                    >
-                      <div className="bg-muted/30 p-4 rounded-lg space-y-2 border border-border/30">
+                    {showExamples && (
+                      <div className="bg-muted/30 p-4 rounded-lg space-y-2 border border-border/30 animate-in fade-in duration-200">
                         <p className="text-sm font-medium text-foreground">
                           Example intentions for {selectedCategory?.name}:
                         </p>
                         {examples.map((example, index) => (
                           <div
                             key={index}
-                            className="text-sm text-muted-foreground cursor-pointer hover:text-primary hover:bg-primary/10 p-2 rounded transition-all"
+                            className="text-sm text-muted-foreground cursor-pointer hover:text-primary hover:bg-primary/10 p-2 rounded transition-colors duration-200 will-change-transform"
                             onClick={() => setIntentionData((prev) => ({ ...prev, title: example }))}
                           >
                             "{example}"
                           </div>
                         ))}
                       </div>
-                    </div>
+                    )}
                   </div>
                 )}
 

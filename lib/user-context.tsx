@@ -15,6 +15,13 @@ interface User {
   joinedDate: string
   activeIntentions: number
   completedSessions: number
+  currentIntention?: {
+    title: string
+    description: string
+    category: string
+    isPublic: boolean
+    createdAt: string
+  }
 }
 
 interface UserContextType {

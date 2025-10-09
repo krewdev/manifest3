@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Progress } from "@/components/ui/progress"
 import { useRouter } from "next/navigation"
+import { useUser } from "@/lib/user-context"
 
 // Mock session data
 const MOCK_SESSION = {
@@ -62,7 +63,11 @@ export default function SessionPage() {
   const [totalElapsed, setTotalElapsed] = useState(0)
   const [isCompleted, setIsCompleted] = useState(false)
   const [pulseIntensity, setPulseIntensity] = useState(1)
+  const [showInstruction, setShowInstruction] = useState(true)
   const router = useRouter()
+  const { user } = useUser()
+
+  const userIntention = user?.currentIntention || MOCK_SESSION.intention
 
   const currentPhaseData = MOCK_SESSION.content.phases[currentPhase]
   const totalDuration = MOCK_SESSION.content.phases.reduce((sum, phase) => sum + phase.duration, 0)
@@ -96,6 +101,16 @@ export default function SessionPage() {
     }
   }, [isActive])
 
+  useEffect(() => {
+    if (isActive) {
+      setShowInstruction(true)
+      const timer = setTimeout(() => {
+        setShowInstruction(false)
+      }, 5000) // Show for 5 seconds then fade
+      return () => clearTimeout(timer)
+    }
+  }, [currentPhase, isActive])
+
   const startSession = () => {
     setIsActive(true)
     setTimeLeft(MOCK_SESSION.content.phases[0].duration)
@@ -115,31 +130,36 @@ export default function SessionPage() {
 
   if (isCompleted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center p-4">
-        <Card className="w-full max-w-2xl border-0 shadow-xl bg-white/90 backdrop-blur-sm">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <Card className="w-full max-w-2xl border border-border/50 bg-card/50 backdrop-blur-sm shadow-2xl shadow-primary/20">
           <CardHeader className="text-center">
-            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg className="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <CardTitle className="text-2xl text-green-700">Session Complete!</CardTitle>
+            <CardTitle className="text-2xl bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
+              Session Complete!
+            </CardTitle>
           </CardHeader>
           <CardContent className="text-center space-y-6">
-            <p className="text-gray-700 leading-relaxed">
+            <p className="text-foreground leading-relaxed">
               Wonderful! You've completed your manifestation session alongside {MOCK_SESSION.participants} other people.
               Your collective energy is now working to manifest your shared intentions.
             </p>
-            <div className="bg-green-50 p-4 rounded-lg">
-              <h3 className="font-semibold text-green-900 mb-2">What happens next?</h3>
-              <ul className="text-green-700 text-sm space-y-1">
+            <div className="bg-green-500/10 p-4 rounded-lg border border-green-500/20">
+              <h3 className="font-semibold text-green-400 mb-2">What happens next?</h3>
+              <ul className="text-muted-foreground text-sm space-y-1">
                 <li>• Your session energy continues working for you</li>
                 <li>• Complete your daily progress check-in</li>
                 <li>• Next group session in 6 hours</li>
                 <li>• Share your experience on the timeline</li>
               </ul>
             </div>
-            <Button onClick={handleComplete} className="w-full bg-green-600 hover:bg-green-700">
+            <Button
+              onClick={handleComplete}
+              className="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 shadow-lg shadow-green-500/30"
+            >
               Complete Daily Check-in
             </Button>
           </CardContent>
@@ -149,30 +169,32 @@ export default function SessionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 p-4">
-      <div className="container mx-auto max-w-2xl">
+    <div className="min-h-screen bg-background">
+      <div className="container mx-auto max-w-2xl p-4">
         {!isActive ? (
           <div className="space-y-6">
-            <Card className="border-0 shadow-2xl bg-white/95 backdrop-blur-md">
+            <Card className="border border-border/50 bg-card/50 backdrop-blur-sm shadow-2xl shadow-primary/20">
               <CardHeader className="text-center">
-                <Badge className="bg-blue-100 text-blue-800 mb-2">Visualization Session</Badge>
-                <CardTitle className="text-2xl">{MOCK_SESSION.title}</CardTitle>
-                <p className="text-gray-600 mt-2">Duration: {Math.floor(totalDuration / 60)} minutes</p>
+                <Badge className="bg-primary/20 text-primary border-primary/30 mb-2">Visualization Session</Badge>
+                <CardTitle className="text-2xl bg-gradient-to-r from-primary via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                  {MOCK_SESSION.title}
+                </CardTitle>
+                <p className="text-muted-foreground mt-2">Duration: {Math.floor(totalDuration / 60)} minutes</p>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="text-center">
-                  <p className="text-lg font-semibold text-gray-900 mb-2">Your Intention</p>
-                  <p className="text-indigo-700 font-medium">"{MOCK_SESSION.intention}"</p>
+                  <p className="text-lg font-semibold text-foreground mb-2">Your Intention</p>
+                  <p className="text-primary font-medium">"{userIntention}"</p>
                 </div>
 
-                <div className="bg-indigo-50 p-4 rounded-lg">
-                  <p className="text-indigo-900 font-semibold mb-2">You're joining a powerful group!</p>
+                <div className="bg-primary/10 p-4 rounded-lg border border-primary/20">
+                  <p className="text-foreground font-semibold mb-2">You're joining a powerful group!</p>
                   <div className="flex items-center justify-between">
                     <div className="flex -space-x-2">
                       {MOCK_SESSION.activeParticipants.slice(0, 4).map((participant) => (
-                        <Avatar key={participant.id} className="border-2 border-white w-8 h-8">
+                        <Avatar key={participant.id} className="border-2 border-background w-8 h-8">
                           <AvatarImage src={participant.avatar || "/placeholder.svg"} />
-                          <AvatarFallback className="text-xs">
+                          <AvatarFallback className="text-xs bg-primary/20 text-primary">
                             {participant.name
                               .split(" ")
                               .map((n) => n[0])
@@ -180,97 +202,102 @@ export default function SessionPage() {
                           </AvatarFallback>
                         </Avatar>
                       ))}
-                      <div className="w-8 h-8 bg-indigo-200 border-2 border-white rounded-full flex items-center justify-center">
-                        <span className="text-xs text-indigo-700">+{MOCK_SESSION.participants - 4}</span>
+                      <div className="w-8 h-8 bg-primary/20 border-2 border-background rounded-full flex items-center justify-center">
+                        <span className="text-xs text-primary">+{MOCK_SESSION.participants - 4}</span>
                       </div>
                     </div>
-                    <span className="text-indigo-700 font-medium">{MOCK_SESSION.participants} people online</span>
+                    <span className="text-primary font-medium">{MOCK_SESSION.participants} people online</span>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <p className="font-semibold text-gray-900">Session Overview:</p>
+                  <p className="font-semibold text-foreground">Session Overview:</p>
                   {MOCK_SESSION.content.phases.map((phase, index) => (
                     <div key={index} className="flex items-center space-x-3 text-sm">
-                      <div className="w-6 h-6 bg-gray-100 rounded-full flex items-center justify-center text-xs font-medium">
+                      <div className="w-6 h-6 bg-primary/20 rounded-full flex items-center justify-center text-xs font-medium text-primary">
                         {index + 1}
                       </div>
-                      <span className="font-medium">{phase.title}</span>
-                      <span className="text-gray-500">({Math.floor(phase.duration / 60)} min)</span>
+                      <span className="font-medium text-foreground">{phase.title}</span>
+                      <span className="text-muted-foreground">({Math.floor(phase.duration / 60)} min)</span>
                     </div>
                   ))}
                 </div>
 
-                <Button onClick={startSession} className="w-full bg-indigo-600 hover:bg-indigo-700 text-lg py-6">
+                <Button
+                  onClick={startSession}
+                  className="w-full bg-gradient-to-r from-primary via-purple-500 to-pink-500 hover:from-primary/90 hover:via-purple-600 hover:to-pink-600 text-lg py-6 shadow-lg shadow-primary/30"
+                >
                   Begin Session
                 </Button>
               </CardContent>
             </Card>
           </div>
         ) : (
-          <div className="space-y-6">
-            <Card className="border-0 shadow-2xl bg-white/95 backdrop-blur-md">
-              <CardHeader className="text-center">
-                <div className="mb-4">
-                  <Progress value={progress} className="w-full h-2" />
-                  <p className="text-sm text-gray-500 mt-2">
-                    Phase {currentPhase + 1} of {MOCK_SESSION.content.phases.length}
-                  </p>
-                </div>
-                <CardTitle className="text-xl bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                  {currentPhaseData.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="text-center space-y-8">
-                <div className="relative w-56 h-56 mx-auto">
-                  <div
-                    className="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-400 via-purple-500 to-pink-500 opacity-30 blur-2xl animate-pulse"
-                    style={{ transform: `scale(${pulseIntensity})` }}
-                  />
-                  <div
-                    className="absolute inset-4 rounded-full bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-600 transition-transform duration-2000"
-                    style={{
-                      boxShadow:
-                        "0 0 80px rgba(139, 92, 246, 0.8), inset 0 0 60px rgba(255, 255, 255, 0.2), 0 20px 40px rgba(0, 0, 0, 0.2)",
-                      transform: `scale(${pulseIntensity})`,
-                    }}
-                  />
-                  <div
-                    className="absolute inset-8 rounded-full border-4 border-white/30 animate-spin"
-                    style={{ animationDuration: "8s" }}
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-white text-5xl font-bold drop-shadow-2xl">{formatTime(timeLeft)}</div>
-                  </div>
-                  <div className="absolute inset-0 overflow-visible">
-                    {[...Array(12)].map((_, i) => (
-                      <div
-                        key={i}
-                        className="absolute w-3 h-3 bg-gradient-to-br from-white to-purple-200 rounded-full animate-pulse"
-                        style={{
-                          top: `${50 + 40 * Math.sin((i * Math.PI * 2) / 12)}%`,
-                          left: `${50 + 40 * Math.cos((i * Math.PI * 2) / 12)}%`,
-                          animationDelay: `${i * 0.2}s`,
-                          opacity: 0.6,
-                          boxShadow: "0 0 10px rgba(255, 255, 255, 0.8)",
-                        }}
-                      />
-                    ))}
-                  </div>
-                </div>
+          <div className="fixed inset-0 bg-background flex items-center justify-center z-50">
+            <div className="w-full max-w-2xl p-4 space-y-8">
+              <div className="space-y-2">
+                <Progress value={progress} className="w-full h-2 bg-border/30" />
+                <p className="text-sm text-muted-foreground text-center">
+                  Phase {currentPhase + 1} of {MOCK_SESSION.content.phases.length}
+                </p>
+              </div>
 
-                <div className="max-w-md mx-auto">
-                  <p className="text-gray-700 leading-relaxed text-lg">{currentPhaseData.instruction}</p>
-                </div>
+              <h2 className="text-2xl font-bold text-center bg-gradient-to-r from-primary via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                {currentPhaseData.title}
+              </h2>
 
-                <div className="bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-lg border border-purple-100">
-                  <p className="text-purple-700 text-sm">
-                    <span className="font-semibold">{MOCK_SESSION.participants} people</span> are practicing with you
-                    right now
-                  </p>
+              <div className="relative w-64 h-64 mx-auto">
+                <div
+                  className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 via-purple-500/30 to-pink-500/30 opacity-50 blur-3xl animate-pulse"
+                  style={{ transform: `scale(${pulseIntensity})` }}
+                />
+                <div
+                  className="absolute inset-4 rounded-full bg-gradient-to-br from-primary via-purple-500 to-pink-500 transition-transform duration-2000"
+                  style={{
+                    boxShadow:
+                      "0 0 80px rgba(139, 92, 246, 0.8), inset 0 0 60px rgba(255, 255, 255, 0.1), 0 20px 40px rgba(0, 0, 0, 0.3)",
+                    transform: `scale(${pulseIntensity})`,
+                  }}
+                />
+                <div
+                  className="absolute inset-8 rounded-full border-4 border-white/20 animate-spin"
+                  style={{ animationDuration: "8s" }}
+                />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-white text-5xl font-bold drop-shadow-2xl">{formatTime(timeLeft)}</div>
                 </div>
-              </CardContent>
-            </Card>
+                <div className="absolute inset-0 overflow-visible">
+                  {[...Array(12)].map((_, i) => (
+                    <div
+                      key={i}
+                      className="absolute w-3 h-3 bg-gradient-to-br from-white/80 to-purple-200/80 rounded-full animate-pulse"
+                      style={{
+                        top: `${50 + 45 * Math.sin((i * Math.PI * 2) / 12)}%`,
+                        left: `${50 + 45 * Math.cos((i * Math.PI * 2) / 12)}%`,
+                        animationDelay: `${i * 0.2}s`,
+                        opacity: 0.7,
+                        boxShadow: "0 0 15px rgba(255, 255, 255, 0.8)",
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div
+                className={`max-w-md mx-auto text-center transition-opacity duration-1000 ${
+                  showInstruction ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <p className="text-foreground leading-relaxed text-lg">{currentPhaseData.instruction}</p>
+              </div>
+
+              <div className="bg-primary/10 p-4 rounded-lg border border-primary/20 text-center">
+                <p className="text-primary text-sm">
+                  <span className="font-semibold">{MOCK_SESSION.participants} people</span> are practicing with you
+                  right now
+                </p>
+              </div>
+            </div>
           </div>
         )}
       </div>
