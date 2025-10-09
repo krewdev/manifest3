@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark bg-background">
       <body
-        className={`font-sans $dark bg-popover bg-card-foreground bg-card-foreground bg-cardstSans.variable} ${GeistMono.variable} ${playfair.variable} min-h-screen flex flex-col`}
+        className={`font-sans $dark shadow-xl shadow-xl shadow-sm shadow-sm shadow-xs shadow-sm shadow-xl text-card text-foreground text-chart-4 text-input text-primary-foreground text-popover text-card text-foreground text-card text-background bg-popover bg-card-foreground bg-card-foreground bg-cardstSans.variable} ${GeistMono.variable} ${playfair.variable} min-h-screen flex flex-col`}
       >
         <UserProvider>
           <Suspense fallback={null}>{children}</Suspense>
