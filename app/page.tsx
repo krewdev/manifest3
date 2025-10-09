@@ -17,13 +17,13 @@ export default function HomePage() {
                   alt="mani-Dex Logo"
                   width={200}
                   height={200}
-                  className="drop-shadow-2xl"
+                  className="drop-shadow-2xl font-semibold"
                   priority
                 />
               </div>
             </div>
-            <h1 className="text-7xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent mb-6 text-balance animate-in fade-in slide-in-from-bottom-4 duration-1000 font-[family-name:var(--font-playfair)]">
-              mani-Dex
+            <h1 className="text-7xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent mb-6 text-balance animate-in fade-in slide-in-from-bottom-4 duration-1000 font-[family-name:var(--font-playfair)] font-mono">
+              {"Mani~Dex"}
             </h1>
             <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto text-pretty leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-150">
               Join a community of dreamers and achievers. Set your intentions, practice mindfulness together, and
