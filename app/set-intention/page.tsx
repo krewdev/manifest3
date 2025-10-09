@@ -98,7 +98,7 @@ export default function SetIntentionPage() {
             <p className="text-muted-foreground">What do you want to manifest in your life?</p>
           </div>
 
-          <Card className="border border-border/50 bg-card/50 backdrop-blur-sm shadow-xl shadow-primary/10">
+          <Card className="border border-border/50 bg-card/50 backdrop-blur-sm shadow-xl shadow-primary/10 will-change-transform">
             <CardHeader>
               <CardTitle>Create Your Intention</CardTitle>
               <CardDescription>
@@ -166,21 +166,21 @@ export default function SetIntentionPage() {
                         variant="outline"
                         size="sm"
                         onClick={() => setShowExamples(!showExamples)}
-                        className="hover:bg-primary/10"
+                        className="hover:bg-primary/10 transition-colors duration-200"
                       >
                         {showExamples ? "Hide" : "Show"} Examples
                       </Button>
                     </div>
 
                     {showExamples && (
-                      <div className="bg-muted/30 p-4 rounded-lg space-y-2 border border-border/30">
+                      <div className="bg-muted/30 p-4 rounded-lg space-y-2 border border-border/30 animate-in fade-in duration-200">
                         <p className="text-sm font-medium text-foreground">
                           Example intentions for {selectedCategory?.name}:
                         </p>
                         {examples.map((example, index) => (
                           <div
                             key={index}
-                            className="text-sm text-muted-foreground cursor-pointer hover:text-primary hover:bg-primary/10 p-2 rounded transition-all"
+                            className="text-sm text-muted-foreground cursor-pointer hover:text-primary hover:bg-primary/10 p-2 rounded transition-colors duration-200 will-change-transform"
                             onClick={() => setIntentionData((prev) => ({ ...prev, title: example }))}
                           >
                             "{example}"
